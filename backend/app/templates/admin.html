@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Events - Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Admin Portal</h1>
+  <label>Admin Key: <input id="adminKey" value="supersecret"></label>
+
+  <div class="card">
+    <h2>Create Event</h2>
+    <label>College ID: <input id="collegeId" value="1"></label>
+    <label>Title: <input id="title"></label>
+    <label>Type: <input id="type" value="Workshop"></label>
+    <label>Start Time: <input id="start" placeholder="2025-09-06T10:00:00"></label>
+    <label>End Time: <input id="end" placeholder="2025-09-06T12:00:00"></label>
+    <label>Venue: <input id="venue"></label>
+    <label>Capacity: <input id="capacity" type="number"></label>
+    <button onclick="createEvent()">Create</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    // Auto-detect API base (scheme://host:port)
+const API = window.location.origin;
+
+
+    async function createEvent() {
+      const payload = {
+        college_id: parseInt(document.getElementById("collegeId").value),
+        title: document.getElementById("title").value,
+        type: document.getElementById("type").value,
+        starts_at: document.getElementById("start").value,
+        ends_at: document.getElementById("end").value,
+        venue: document.getElementById("venue").value,
+        capacity: parseInt(document.getElementById("capacity").value)
+      };
+      const res = await fetch(API + "/events", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Key": document.getElementById("adminKey").value
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("msg").innerText = "Created event: " + data.title;
+    }
+  </script>
+</body>
+</html>

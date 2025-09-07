@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: campus
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: campus
+    ports: ["5432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://campus:campus@db:5432/campus
+      ADMIN_API_KEY: supersecret
+    depends_on: [db]
+    ports: ["8000:8000"]
+volumes:
+  pg: {}

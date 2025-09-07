@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Check-In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Attendance</h1>
+  <label>Token: <input id="token"></label>
+  <button onclick="checkin()">Check-In</button>
+  <div id="msg"></div>
+
+  <script>
+   // Auto-detect API base (scheme://host:port)
+const API = window.location.origin;
+
+    async function checkin() {
+      const token = document.getElementById("token").value;
+      const res = await fetch(API + "/attendance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token })
+      });
+      const data = await res.json();
+      document.getElementById("msg").innerText = JSON.stringify(data);
+    }
+  </script>
+</body>
+</html>

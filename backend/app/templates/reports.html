@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reports</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Reports</h1>
+  <label>Event ID: <input id="eventId" value="1"></label>
+  <button onclick="loadStats()">Load Report</button>
+
+  <div id="stats"></div>
+
+  <script>
+   // Auto-detect API base (scheme://host:port)
+const API = window.location.origin;
+
+    async function loadStats() {
+      const id = document.getElementById("eventId").value;
+      const res = await fetch(API + "/reports/event/" + id);
+      const data = await res.json();
+      document.getElementById("stats").innerHTML = `
+        <div class="card">
+          <b>Event ID:</b> ${data.event_id}<br>
+          Registrations: ${data.registrations}<br>
+          Attendance: ${data.attendance}<br>
+          Attendance %: ${data.attendance_pct}<br>
+          Avg Rating: ${data.avg_rating || "N/A"}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

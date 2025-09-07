@@ -1,0 +1,43 @@
+"Campus Event Reporting Prototype"
+ requirements 
+ fastapi==0.115.0
+uvicorn==0.30.6
+SQLAlchemy==2.0.36
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+qrcode==7.4.2
+pillow==10.4.0
+httpx==0.27.2
+pytest==8.3.3
+psycopg2-binary==2.9.9
+
+git repo 
+git clone https://github.com/sharath04/campus-event-platform.git
+cd campus-event-platform/backend
+
+
+Download the main.py
+ run cmds 
+ 
+ python -m venv venv
+source venv/bin/activate   # Linux / Mac
+venv\Scripts\activate      # Windows
+  used PostgreeSQl 
+  postgresql://username:Patil@2004@localhost:5432/campus_events
+  run cmds 
+  uvicorn app.main:app --reload
+uvicorn app.main:app --reload
+   
+
+
+   Features / Functionality
+
+List the main things your project does:
+
+Admins can create, update, and delete events.
+
+Students can browse events, register, and provide feedback.
+
+Track attendance and popularity of events.
+tools  = FastAPI (backend), PostgreSQL (database), Python, HTML/CSS/

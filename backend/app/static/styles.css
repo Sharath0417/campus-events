@@ -1,0 +1,69 @@
+/* Base layout */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px auto;
+  max-width: 900px;
+  padding: 0 15px;
+  background: #f9f9f9;
+}
+
+h1, h2 {
+  color: #333;
+}
+
+/* Card layout (used for events and student data) */
+.card, .event-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+button {
+  background: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #005a9e;
+}
+
+input, select {
+  padding: 6px;
+  margin: 5px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Events-specific styling */
+#events-list {
+  margin-top: 20px;
+}
+
+.event-card h3 {
+  margin: 0 0 8px 0;
+  color: #0078d4;
+}
+
+.event-card p {
+  margin: 4px 0;
+  color: #555;
+}
+
+/* Links */
+a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #0078d4;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
